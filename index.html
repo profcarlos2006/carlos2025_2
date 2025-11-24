@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Criar repositório GitHub e usar com VS Code — Guia passo a passo</title>
+    <style>
+        body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; line-height:1.6; max-width:900px; margin:28px auto; padding:0 16px; color:#111; }
+        h1,h2,h3{color:#0b5ed7}
+        pre { background:#0f1724; color:#e6eef8; padding:12px; border-radius:6px; overflow:auto; }
+        code { background:#f1f5f9; padding:2px 6px; border-radius:4px; font-family:monospace; }
+        section { margin-bottom:20px; }
+        ul { margin:8px 0 8px 20px; }
+        .note { background:#fff3cd; padding:10px; border-left:4px solid #ffe08a; border-radius:6px; }
+        footer { font-size:0.9em; color:#555; margin-top:28px; }
+        a { color:#0b5ed7; text-decoration:none; }
+    </style>
+</head>
+<body>
+    <h1>Criar um repositório no GitHub e trabalhar com ele no VS Code</h1>
+
+    <section>
+        <h2>Pré-requisitos</h2>
+        <ul>
+            <li>Conta no GitHub (https://github.com).</li>
+            <li>Git instalado localmente (https://git-scm.com).</li>
+            <li>Visual Studio Code instalado (https://code.visualstudio.com).</li>
+            <li>Extensões recomendadas no VS Code: <code>GitLens</code> e <code>GitHub Pull Requests and Issues</code>.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>1) Criar repositório no GitHub (web)</h2>
+        <ol>
+            <li>Faça login no GitHub.</li>
+            <li>Clique em <strong>New</strong> (ou no botão "+" → New repository).</li>
+            <li>Escolha nome, descrição (opcional), público/privado. Marque <code>Initialize this repository with a README</code> se quiser.</li>
+            <li>Clique em <strong>Create repository</strong>.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>2) Conectar repositório remoto ao seu computador</h2>
+        <p>Opção A — clonar o repositório existente:</p>
+        <pre><code># usando HTTPS
+git clone https://github.com/SEU_USUARIO/NOME_REPO.git
+
+# usando SSH (recomendado para contribuições regulares)
+git clone git@github.com:SEU_USUARIO/NOME_REPO.git
+</code></pre>
+
+        <p>Opção B — criar localmente e enviar para o GitHub:</p>
+        <pre><code>mkdir meu-projeto
+cd meu-projeto
+git init
+# criar arquivos (README, .gitignore)
+git add .
+git commit -m "inicial"
+# adicionar remoto e enviar
+git remote add origin https://github.com/SEU_USUARIO/NOME_REPO.git
+git branch -M main
+git push -u origin main
+</code></pre>
+    </section>
+
+    <section>
+        <h2>3) Abrir o projeto no VS Code</h2>
+        <ol>
+            <li>Abra o VS Code e escolha <em>File → Open Folder</em> e selecione a pasta do repositório (ou execute <code>code .</code> no terminal dentro da pasta).</li>
+            <li>No painel esquerdo, clique em <strong>Source Control</strong> para ver alterações, commits pendentes e operações Git básicas.</li>
+            <li>Use a barra inferior para ver branch atual; clique para trocar/criar branches.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>4) Fluxo básico de trabalho no VS Code</h2>
+        <ol>
+            <li>Editar arquivos no editor.</li>
+            <li>Ver alterações no painel Source Control.</li>
+            <li>Adicionar descrição do commit no campo de mensagem e clicar em ✓ (commit).</li>
+            <li>Enviar mudanças ao remoto: clique em "..." → Push ou use terminal:</li>
+        </ol>
+        <pre><code>git add .
+git commit -m "mensagem"
+git push
+</code></pre>
+    </section>
+
+    <section>
+        <h2>5) Trabalhando com branches e pull requests</h2>
+        <ul>
+            <li>Criar branch local:
+                <pre><code>git checkout -b feature/minha-funcionalidade</code></pre>
+            </li>
+            <li>Fazer mudanças, commit e push:
+                <pre><code>git push -u origin feature/minha-funcionalidade</code></pre>
+            </li>
+            <li>Abrir Pull Request:
+                <ul>
+                    <li>Pelo site do GitHub: botão "Compare & pull request".</li>
+                    <li>Pelo VS Code: use a extensão "GitHub Pull Requests" para criar/gerenciar PRs.</li>
+                </ul>
+            </li>
+            <li>Após revisão, fazer merge pelo GitHub e atualizar sua branch local:
+                <pre><code>git checkout main
+git pull origin main
+# opcional: deletar branch remota/local
+git push origin --delete feature/minha-funcionalidade
+git branch -d feature/minha-funcionalidade
+</code></pre>
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6) Usando SSH (configuração rápida)</h2>
+        <p>Gere chave SSH e adicione no GitHub:</p>
+        <pre><code># gerar (se ainda não tiver)
+ssh-keygen -t ed25519 -C "seu-email@example.com"
+
+# mostrar chave pública
+cat ~/.ssh/id_ed25519.pub
+</code></pre>
+        <p>Copie a chave pública e adicione em GitHub → Settings → SSH and GPG keys → New SSH key.</p>
+    </section>
+
+    <section>
+        <h2>7) Comandos úteis</h2>
+        <pre><code>git status            # ver estado
+git add <arquivo>      # stage
+git commit -m "msg"    # commit
+git pull               # buscar e mesclar
+git push               # enviar ao remoto
+git fetch              # buscar sem mesclar
+git checkout nome      # trocar branch
+git branch -d nome     # deletar branch local
+git rebase main        # opcional: reorganizar commits
+</code></pre>
+    </section>
+
+    <section>
+        <h2>8) Dicas e boas práticas</h2>
+        <ul>
+            <li>Escreva mensagens de commit claras e curtas.</li>
+            <li>Use branches por recurso/bugfix e abra PRs para revisão.</li>
+            <li>Adicione <code>.gitignore</code> para evitar arquivos indesejados (node_modules, .env, etc.).</li>
+            <li>Configure CI (GitHub Actions) para testes/linters em PRs.</li>
+            <li>Instale extensões GitLens e GitHub PR para visibilidade e integração no VS Code.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>9) Problemas comuns</h2>
+        <ul>
+            <li>Erro de autenticação: verifique credenciais, token de acesso pessoal (PAT) ou chave SSH.</li>
+            <li>Conflitos de merge: resolver manualmente nos arquivos, usar ferramentas de merge do VS Code.</li>
+            <li>Push rejeitado: buscar alterações remotas antes de push (git pull --rebase).</li>
+        </ul>
+    </section>
+
+    <footer>
+        Referências rápidas: <a href="https://docs.github.com/">GitHub Docs</a>, <a href="https://code.visualstudio.com/docs/editor/versioncontrol">VS Code Git docs</a>.
+    </footer>
+</body>
+</html>
